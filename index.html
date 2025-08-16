@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaseVault - Premium Phone Cases</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .cart-count { animation: bounce 0.5s ease; }
+        @keyframes bounce { 0%, 20%, 60%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 80% { transform: translateY(-5px); } }
+        .product-image { background: linear-gradient(45deg, #f0f0f0, #e0e0e0); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-gray-800">📱 CaseVault</div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 font-medium">Products</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-700 hover:text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button id="cart-btn" class="relative text-gray-700 hover:text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">Protect Your Phone in Style</h1>
+                    <p class="text-xl mb-8 opacity-90">Premium phone cases designed for ultimate protection and stunning aesthetics. Find the perfect case for your device.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('products')" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                            Shop Now
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition duration-300">
+                            View Collection
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-8 transform rotate-3">
+                            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 text-center">
+                                <div class="text-6xl mb-4">📱</div>
+                                <div class="text-white font-semibold">iPhone 15 Pro</div>
+                                <div class="text-white/80 text-sm">Premium Protection</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">Featured Products</h2>
+                <p class="text-xl text-gray-600 fade-in">Discover our most popular phone cases</p>
+            </div>
+            
+            <!-- Product Filter -->
+            <div class="flex justify-center mb-12 fade-in">
+                <div class="bg-gray-100 rounded-lg p-1 flex space-x-1">
+                    <button class="filter-btn active px-6 py-2 rounded-md font-medium transition" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-md font-medium transition" data-filter="iphone">iPhone</button>
+                    <button class="filter-btn px-6 py-2 rounded-md font-medium transition" data-filter="samsung">Samsung</button>
+                    <button class="filter-btn px-6 py-2 rounded-md font-medium transition" data-filter="google">Google</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="iphone">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Clear Pro Case</h3>
+                        <p class="text-gray-600 text-sm mb-3">iPhone 15 Pro Max</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$29.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" 
+                                    data-name="Clear Pro Case" data-price="29.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="samsung">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-blue-100 to-blue-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Armor Shield</h3>
+                        <p class="text-gray-600 text-sm mb-3">Samsung Galaxy S24</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$34.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Armor Shield" data-price="34.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="iphone">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-purple-100 to-purple-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Leather Luxury</h3>
+                        <p class="text-gray-600 text-sm mb-3">iPhone 14 Pro</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$49.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Leather Luxury" data-price="49.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="google">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-green-100 to-green-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Eco Friendly</h3>
+                        <p class="text-gray-600 text-sm mb-3">Google Pixel 8</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$24.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Eco Friendly" data-price="24.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="iphone">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-red-100 to-red-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Magnetic Wallet</h3>
+                        <p class="text-gray-600 text-sm mb-3">iPhone 15 Plus</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$39.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Magnetic Wallet" data-price="39.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="samsung">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-yellow-100 to-yellow-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Rugged Pro</h3>
+                        <p class="text-gray-600 text-sm mb-3">Samsung Galaxy Note</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$44.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Rugged Pro" data-price="44.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="google">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-indigo-100 to-indigo-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Slim Fit</h3>
+                        <p class="text-gray-600 text-sm mb-3">Google Pixel 7a</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$19.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Slim Fit" data-price="19.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in" data-category="iphone">
+                    <div class="product-image h-64 flex items-center justify-center text-6xl bg-gradient-to-br from-pink-100 to-pink-200">📱</div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Glitter Sparkle</h3>
+                        <p class="text-gray-600 text-sm mb-3">iPhone 13 Mini</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gray-800">$27.99</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+                                    data-name="Glitter Sparkle" data-price="27.99" data-image="📱">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 fade-in">Why Choose CaseVault?</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center fade-in">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-4">Military Grade Protection</h3>
+                    <p class="text-gray-600">Drop tested from 10 feet with reinforced corners and shock-absorbing materials</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-5xl mb-4">🚚</div>
+                    <h3 class="text-xl font-semibold mb-4">Free Shipping</h3>
+                    <p class="text-gray-600">Free worldwide shipping on all orders over $25 with fast 2-day delivery</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-5xl mb-4">↩️</div>
+                    <h3 class="text-xl font-semibold mb-4">30-Day Returns</h3>
+                    <p class="text-gray-600">Not satisfied? Return your case within 30 days for a full refund</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-semibold">Shopping Cart</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-8">
+                <div class="text-4xl mb-4">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div id="cart-footer" class="border-t p-6 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Total:</span>
+                <span id="cart-total" class="text-2xl font-bold">$0.00</span>
+            </div>
+            <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">📱 CaseVault</h3>
+                    <p class="text-gray-400">Premium phone protection for every device and lifestyle.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">iPhone Cases</a></li>
+                        <li><a href="#" class="hover:text-white transition">Samsung Cases</a></li>
+                        <li><a href="#" class="hover:text-white transition">Google Pixel Cases</a></li>
+                        <li><a href="#" class="hover:text-white transition">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 CaseVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Fade in animation
+        function fadeInOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll();
+
+        // Product filtering
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-blue-600', 'text-white');
+                    b.classList.add('text-gray-600');
+                });
+                this.classList.add('active', 'bg-blue-600', 'text-white');
+                this.classList.remove('text-gray-600');
+
+                // Filter products
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Cart functionality
+        document.getElementById('cart-btn').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+            document.getElementById('cart-overlay').classList.remove('hidden');
+        });
+
+        document.getElementById('close-cart').addEventListener('click', closeCart);
+        document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.add('translate-x-full');
+            document.getElementById('cart-overlay').classList.add('hidden');
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const price = parseFloat(this.dataset.price);
+                const image = this.dataset.image;
+
+                // Add to cart array
+                cart.push({ name, price, image });
+                updateCartUI();
+                updateCartCount();
+
+                // Show success feedback
+                this.textContent = 'Added!';
+                this.classList.add('bg-green-600');
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.classList.remove('bg-green-600');
+                }, 1000);
+            });
+        });
+
+        function updateCartCount() {
+            const countElement = document.getElementById('cart-count');
+            countElement.textContent = cart.length;
+            countElement.classList.add('cart-count');
+            setTimeout(() => countElement.classList.remove('cart-count'), 500);
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <div class="text-4xl mb-4">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartFooter.classList.add('hidden');
+                return;
+            }
+
+            cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
+
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center justify-between py-4 border-b">
+                    <div class="flex items-center">
+                        <div class="text-2xl mr-3">${item.image}</div>
+                        <div>
+                            <div class="font-medium">${item.name}</div>
+                            <div class="text-gray-600">$${item.price.toFixed(2)}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+
+            cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+            cartFooter.classList.remove('hidden');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            updateCartCount();
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            // Simple mobile menu implementation
+            alert('Mobile menu would open here in a full implementation');
+        });
+
+        // Initialize filter buttons
+        document.querySelector('.filter-btn[data-filter="all"]').classList.add('bg-blue-600', 'text-white');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97025f8012f7fdfc',t:'MTc1NTM2MjQyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
